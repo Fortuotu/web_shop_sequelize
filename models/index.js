@@ -6,6 +6,10 @@ const models = {};
 function modelsAssociation(models) {
     models.user.hasMany(models.product);
     models.product.belongsTo(models.user);
+    models.cart.belongsTo(models.user);
+    models.user.hasOne(models.cart);
+    models.cart.belongsToMany(models.product, { through: models.cartItem });
+    models.product.belongsToMany(models.cart, { through: models.cartItem });
 }
 
 module.exports = (() => {

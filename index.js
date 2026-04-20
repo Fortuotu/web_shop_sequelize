@@ -35,17 +35,28 @@ app.use(productRoutes);
 const productAdminRoutes = require('./routes/admin/products');
 app.use('/admin', productAdminRoutes);
 
+const shopRoutes = require('./routes/shop');
+app.use(shopRoutes);
+
 sequelize
-    .authenticate()
+    .sync({force: true})
     .then(() => {
-        console.log("Connected to database");
-        return sequelize.sync({force: true});
+        return models.user.findByPk(1);
     })
-    .then(() => {
-        console.log("Database synchronized");
+    .then(user => {
+        if (!user) {
+            return models.user.create({ name: 'John Doe', email: 'john.doe@example.com' });
+        }
+        return user;
+    })
+    .then(user => {
+        return user.createCart();
+    })
+    .then((cart) => {
+        console.log(cart);
     })
     .catch(err => {
-        console.log('Unable to connect to the database', err);
+        console.log('Error setting up database', err);
     });
 
 app.get('/', (req, res) => {
