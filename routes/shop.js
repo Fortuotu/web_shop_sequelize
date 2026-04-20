@@ -5,5 +5,7 @@ const shopController = require('../controllers/shop');
 router.get('/cart', shopController.getCart);
 router.post('/cart', shopController.addToCart);
 router.post('/cart/delete-item', shopController.deleteFromCart);
+router.post('/cart/checkout', shopController.checkout);
+router.get('/orders', shopController.getOrders);
 
 module.exports = router;

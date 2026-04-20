@@ -10,6 +10,10 @@ function modelsAssociation(models) {
     models.user.hasOne(models.cart);
     models.cart.belongsToMany(models.product, { through: models.cartItem });
     models.product.belongsToMany(models.cart, { through: models.cartItem });
+    models.order.belongsTo(models.user);
+    models.user.hasMany(models.order);
+    models.order.belongsToMany(models.product, { through: models.orderItem });
+    models.product.belongsToMany(models.order, { through: models.orderItem });
 }
 
 module.exports = (() => {

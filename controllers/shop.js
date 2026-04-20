@@ -52,6 +52,34 @@ class ShopController {
 
         res.status(200).json({ message: 'Product removed from cart successfully' });
     }
+
+    // POST /cart/checkout
+    // curl -X POST http://localhost:3000/cart/checkout
+    async checkout(req, res) {
+        const cart = await req.user.getCart();
+        const products = await cart.getProducts();
+
+        if (products.length === 0) {
+            return res.status(400).json({ message: 'Cart is empty' });
+        }
+
+        const order = await req.user.createOrder();
+
+        const orderProducts = products.map(product => {
+            product.orderItem = { quantity: product.cartItem.quantity };
+            return product;
+        });
+
+        await order.addProducts(orderProducts);
+        await cart.setProducts([]);
+
+        res.status(200).json({ message: 'Checkout successful' });
+    }
+
+    async getOrders(req, res) {
+        const orders = await req.user.getOrders({ include: ['products'] });
+        res.status(200).json({ orders: orders });
+    }
 }
 
 module.exports = new ShopController();
