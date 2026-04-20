@@ -8,8 +8,9 @@ class adminController {
         const product = await Product.create({
             title: req.body.title,
             price: req.body.price,
-            imageUrl : req.body.imageUrl,
-            description : req.body.description
+            imageUrl: req.body.imageUrl,
+            description: req.body.description,
+            userId: req.user.id
         });
         res.status(201).json({
             message: "Product created successfully",

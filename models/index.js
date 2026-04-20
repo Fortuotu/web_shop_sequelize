@@ -3,6 +3,11 @@ const fs = require('fs');
 const sequelize = require('../util/db');
 const models = {};
 
+function modelsAssociation(models) {
+    models.user.hasMany(models.product);
+    models.product.belongsTo(models.user);
+}
+
 module.exports = (() => {
     if (!Object.keys(models).length) {
         const files = fs.readdirSync(__dirname);
@@ -25,6 +30,8 @@ module.exports = (() => {
 
         models.sequelize = sequelize;
     }
+
+    modelsAssociation(models);
 
     return models;
 })();

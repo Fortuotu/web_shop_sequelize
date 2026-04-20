@@ -11,6 +11,24 @@ app.use(express.urlencoded({ extended: true }));
 const models = require('./models/index');
 sequelize.models = models;
 
+app.use((req, res, next) => {
+    models.user.findByPk(1)
+        .then(user => {
+            if (!user) {
+                return models.user.create({ name: 'John Doe', email: 'john.doe@example.com' });
+            }
+            return user;
+        })
+        .then(user => {
+            req.user = user;
+            next();
+        })
+        .catch(err => {
+            console.log('Error fetching user', err);
+            next(err);
+        });
+});
+
 const productRoutes = require('./routes/products');
 app.use(productRoutes);
 
@@ -21,7 +39,7 @@ sequelize
     .authenticate()
     .then(() => {
         console.log("Connected to database");
-        return sequelize.sync();
+        return sequelize.sync({force: true});
     })
     .then(() => {
         console.log("Database synchronized");
