@@ -1,4 +1,9 @@
 const Sequelize = require("sequelize");
-const sequelize = new Sequelize("mysql://app:app_pw@localhost:3306/app_db");
+
+const sequelize = new Sequelize('app_db', 'app', 'app_pw', {
+  host: 'localhost',
+  port: 3306,
+  dialect: 'mysql'
+});
 
 module.exports = sequelize;
